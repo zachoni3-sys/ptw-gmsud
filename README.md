@@ -5,7 +5,7 @@
 ## تنزيل التطبيق (Android APK)
 اضغط على الرابط التالي لتنزيل وتثبيت ملف APK مباشرة على هاتفك الأندرويد (Android 7.0+):
 
-👉 **[تنزيل ptw-gmsud.apk (الإصدار 1.0.0)](https://github.com/zachoni3-sys/ptw-gmsud/releases/latest/download/ptw-gmsud.apk)**
+👉 **[تنزيل ptw-gmsud.apk (الإصدار 1.0.0)](https://github.com/zachoni3-sys/ptw-gmsud/raw/main/ptw-gmsud.apk)**
 
 ### خطوات التثبيت على الهاتف
 1. نزّل ملف `ptw-gmsud.apk` من الرابط أعلاه.

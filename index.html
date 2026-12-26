@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2942" />
+  <meta name="description" content="تطبيق تصاريح العمل (PERMIS DE TRAVAIL) المطابق لنموذج GM SUD / HSE، يعمل بالإنترنت ودونه مع ترجمة تلقائية من العربية إلى الفرنسية وتصدير ملف Word (.docx) قابل للتعديل وطباعة A4 PDF." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="تصاريح PTW" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+  <title>تصاريح العمل PTW | GM SUD — Permis de Travail</title>
+
+  <!-- Fonts with clean offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/icon-192.png" alt="PTW" />
+        <div class="brand-text">
+          <span class="brand-title">تصاريح العمل PTW</span>
+          <span class="brand-sub">GM SUD — Permis de Travail</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="desktop-nav-btn active" data-nav="home">
+          <span class="nav-ic" data-icon="plus"></span>
+          <span>تصريح جديد</span>
+        </button>
+        <button type="button" class="desktop-nav-btn" data-nav="list">
+          <span class="nav-ic" data-icon="list"></span>
+          <span>السجل</span>
+        </button>
+        <button type="button" class="desktop-nav-btn" data-nav="settings">
+          <span class="nav-ic" data-icon="settings"></span>
+          <span>الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="online-pill" class="offline-pill" title="حالة الاتصال">
+          <span class="dot"></span>
+          <span id="online-label">متصل</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="page-head">
+        <div>
+          <h1 id="home-title" class="page-title">إنشاء تصريح عمل جديد</h1>
+          <p class="page-desc">نموذج <strong>PERMIS DE TRAVAIL (GM SUD / HSE)</strong> — أدخل بالعربية ليترجم تلقائياً للفرنسية، ثم نزّل ملف Word (<code>.docx</code>) قابل للتعديل</p>
+        </div>
+        <button type="button" id="btn-blank-permit" class="btn btn-primary">
+          <span data-icon="plus"></span>
+          <span>تصريح فارغ</span>
+        </button>
+      </div>
+
+      <div class="quick-stats">
+        <button type="button" class="stat-tile" data-nav="list" data-filter-status="all">
+          <span id="stat-total" class="stat-value">0</span>
+          <span class="stat-label">إجمالي التصاريح</span>
+        </button>
+        <button type="button" class="stat-tile stat-active" data-nav="list" data-filter-status="active">
+          <span id="stat-active" class="stat-value">0</span>
+          <span class="stat-label">قيد التنفيذ</span>
+        </button>
+        <button type="button" class="stat-tile stat-draft" data-nav="list" data-filter-status="draft">
+          <span id="stat-draft" class="stat-value">0</span>
+          <span class="stat-label">مسودات</span>
+        </button>
+      </div>
+
+      <div class="section-label">
+        <h2>قوالب تعبئة سريعة مطابقة لنموذج GM SUD</h2>
+      </div>
+      <div id="preset-grid" class="template-grid"></div>
+
+      <div id="recent-section" style="margin-top:20px;">
+        <div class="section-label">
+          <h2>آخر التصاريح المحفوظة</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-nav="list">عرض الكل</button>
+        </div>
+        <div id="recent-list" class="permit-list"></div>
+      </div>
+
+      <div id="install-banner" class="install-banner" hidden>
+        <div class="install-banner-text">
+          <strong>ثبّت التطبيق على هاتفك</strong>
+          <span>يعمل مباشرة دون إنترنت من الشاشة الرئيسية</span>
+        </div>
+        <button type="button" id="btn-install-pwa" class="btn btn-primary btn-sm">تثبيت الآن</button>
+      </div>
+    </section>
+
+    <!-- ==================== REGISTER / LIST VIEW ==================== -->
+    <section id="view-list" class="view" aria-labelledby="list-title">
+      <div class="page-head">
+        <div>
+          <h1 id="list-title" class="page-title">سجل التصاريح</h1>
+          <p class="page-desc">جميع التصاريح محفوظة محلياً على جهازك وتعمل بالإنترنت ودونه</p>
+        </div>
+        <button type="button" id="btn-list-new" class="btn btn-primary">
+          <span data-icon="plus"></span>
+          <span>تصريح جديد</span>
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span data-icon="search"></span>
+          <input id="search-input" type="search" class="search-input" placeholder="ابحث بالرقم، المنطقة، المعدة، الوصف أو الاسم..." />
+        </div>
+        <div class="chip-scroll" id="status-chips">
+          <button type="button" class="filter-chip active" data-status="all">الكل</button>
+          <button type="button" class="filter-chip" data-status="draft">مسودة</button>
+          <button type="button" class="filter-chip" data-status="active">قيد التنفيذ</button>
+          <button type="button" class="filter-chip" data-status="closed">مغلق</button>
+        </div>
+      </div>
+
+      <div id="permit-list" class="permit-list"></div>
+    </section>
+
+    <!-- ==================== EDITOR VIEW ==================== -->
+    <section id="view-editor" class="view" aria-label="محرر تصريح العمل">
+      <div class="editor-topbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-editor-back">
+          <span data-icon="back"></span>
+          <span>رجوع</span>
+        </button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="editor-ref-badge" class="mono" style="font-weight:700; font-size:0.84rem; color:var(--navy);">PTW-0001</span>
+          <select id="editor-status" class="editor-status-select" aria-label="حالة التصريح">
+            <option value="draft">مسودة</option>
+            <option value="active">قيد التنفيذ</option>
+            <option value="closed">مغلق</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="translate-bar">
+        <div class="translate-bar-info">
+          <strong>الترجمة التلقائية: عربي ← فرنسي</strong>
+          <span id="tr-mode-hint">تعمل بالإنترنت (دقة عالية) ودون إنترنت (قاموس صناعي مدمج)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <label class="auto-tr-toggle">
+            <input type="checkbox" id="toggle-auto-tr" checked />
+            <span>ترجمة تلقائية</span>
+          </label>
+          <button type="button" id="btn-translate-all" class="btn btn-amber btn-sm">ترجمة كل الحقول الآن</button>
+        </div>
+      </div>
+
+      <div class="step-tabs" role="tablist">
+        <button type="button" class="step-tab active" data-step="1" role="tab">
+          <span class="step-num">1</span>
+          <span>Demandeur</span>
+        </button>
+        <button type="button" class="step-tab" data-step="2" role="tab">
+          <span class="step-num">2</span>
+          <span>Approbateur</span>
+        </button>
+        <button type="button" class="step-tab" data-step="3" role="tab">
+          <span class="step-num">3</span>
+          <span>Sécurité</span>
+        </button>
+        <button type="button" class="step-tab" data-step="4" role="tab">
+          <span class="step-num">4</span>
+          <span>Début / Fin</span>
+        </button>
+      </div>
+
+      <div id="editor-panels"></div>
+
+      <div class="editor-footer">
+        <button type="button" class="btn btn-secondary" id="btn-editor-save">
+          <span data-icon="save"></span>
+          <span>حفظ</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-editor-preview">
+          <span data-icon="eye"></span>
+          <span>معاينة / Word</span>
+        </button>
+        <button type="button" class="btn word-btn" id="btn-editor-docx">
+          <span data-icon="download"></span>
+          <span>تنزيل Word</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PREVIEW / EXPORT VIEW ==================== -->
+    <section id="view-preview" class="view" aria-label="معاينة وتصدير التصريح">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-preview-back">
+            <span data-icon="back"></span>
+            <span>تعديل</span>
+          </button>
+          <span id="preview-ref-label" class="mono" style="font-weight:700; color:var(--navy);"></span>
+        </div>
+        <div class="preview-toolbar-row">
+          <button type="button" class="btn word-btn" id="btn-download-docx">
+            <span data-icon="download"></span>
+            <span>تنزيل ملف Word (.docx)</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-print-pdf">
+            <span data-icon="printer"></span>
+            <span>طباعة / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-tip" style="margin-bottom:12px;">
+        <strong>ملاحظة:</strong> ملف <strong>Word (.docx)</strong> مطابق تماماً لنموذج <strong>GM SUD / HSE</strong> مع الشعارين والمربعات، ويمكنك تعديله مباشرة في Microsoft Word أو LibreOffice قبل الطباعة. كما يمكنك الطباعة أو الحفظ كـ PDF مباشرة من هنا بحجم ورق <strong>A4</strong>.
+      </div>
+
+      <div class="paper-viewport">
+        <article id="gm-a4-sheet" class="gm-sheet"></article>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS VIEW ==================== -->
+    <section id="view-settings" class="view" aria-labelledby="settings-title">
+      <div class="page-head">
+        <div>
+          <h1 id="settings-title" class="page-title">الإعدادات والشعارات والنسخ الاحتياطي</h1>
+          <p class="page-desc">تخصيص ترويسة ملف Word ونسخ بياناتك احتياطياً</p>
+        </div>
+      </div>
+
+      <div class="form-card" style="margin-bottom:14px;">
+        <h2 class="form-card-title">ترويسة النموذج والشعارات</h2>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="set-doc-title">عنوان المستند الرئيسي (بالفرنسية)</label>
+            <input id="set-doc-title" type="text" class="input fr-input" value="PERMIS DE TRAVAIL" />
+          </div>
+          <div class="field">
+            <label for="set-prefix">بادئة رقم التصريح</label>
+            <input id="set-prefix" type="text" class="input mono" value="GMS-PTW" />
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label>الشعار الأيسر (GM SUD)</label>
+            <div class="logo-upload-row">
+              <div class="logo-preview" id="preview-logo-left"></div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <input id="input-logo-left" type="file" accept="image/png,image/jpeg" hidden />
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-left">تغيير الشعار</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-left">استعادة شعار GM SUD</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>الشعار الأيمن (HSE)</label>
+            <div class="logo-upload-row">
+              <div class="logo-preview" id="preview-logo-right"></div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <input id="input-logo-right" type="file" accept="image/png,image/jpeg" hidden />
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-right">تغيير الشعار</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-right">استعادة شعار HSE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="set-default-service">المصلحة الافتراضية (بالعربية)</label>
+            <input id="set-default-service" type="text" class="input" placeholder="مثال: مصلحة الصيانة" />
+          </div>
+          <div class="field">
+            <label for="set-prefer-online">وضع الترجمة المفضّل</label>
+            <select id="set-prefer-online" class="select">
+              <option value="true">ذكي (بالإنترنت عند توفره + قاموس محلي عند الانقطاع)</option>
+              <option value="false">محلي فقط (دون إنترنت — أسرع)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="button" id="btn-save-settings" class="btn btn-primary">
+            <span data-icon="save"></span>
+            <span>حفظ الإعدادات</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-card-title">النسخ الاحتياطي والبيانات المحلية</h2>
+        <p class="field-hint" style="margin:0 0 12px;">جميع التصاريح محفوظة بأمان على هذا الجهاز وتعمل بالكامل دون إنترنت. يمكنك تصديرها كملف JSON لنقلها لهاتف أو حاسوب آخر.</p>
+        <div class="backup-actions">
+          <button type="button" id="btn-export-json" class="btn btn-secondary">
+            <span data-icon="download"></span>
+            <span>تصدير نسخة احتياطية (JSON)</span>
+          </button>
+          <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+          <button type="button" id="btn-import-json" class="btn btn-secondary">
+            <span data-icon="upload"></span>
+            <span>استيراد نسخة احتياطية</span>
+          </button>
+          <button type="button" id="btn-reset-samples" class="btn btn-ghost">إعادة تحميل مثال توضيحي</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="شريط التنقل السفلي">
+    <button type="button" class="bottom-nav-btn active" data-nav="home">
+      <span data-icon="plus"></span>
+      <span>جديد</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="list">
+      <span data-icon="list"></span>
+      <span>السجل</span>
+      <span id="nav-badge-count" class="nav-badge" hidden>0</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="settings">
+      <span data-icon="settings"></span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (all bundled locally for full offline operation) -->
+  <script src="./js/vendor/jszip.min.js"></script>
+  <script src="./js/logos-data.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/schema.js"></script>
+  <script src="./js/translator.js"></script>
+  <script src="./js/docx-export.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

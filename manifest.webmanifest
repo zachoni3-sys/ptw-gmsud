@@ -1,0 +1,28 @@
+{
+  "name": "تصاريح العمل PTW | Permis de Travail",
+  "short_name": "PTW تصاريح",
+  "description": "تطبيق ميداني ثنائي اللغة (عربي / فرنسي) لإعداد وإدارة وطباعة تصاريح السلامة المهنية (PTW) دون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F2942",
+  "theme_color": "#0F2942",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
